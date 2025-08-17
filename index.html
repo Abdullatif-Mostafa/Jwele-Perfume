@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>متجر العطور والإكسسوارات الفاخرة - Luxury Perfume Store</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex items-center justify-between">
+                <!-- Logo -->
+                <div class="flex items-center space-x-4 space-x-reverse">
+                    <img src="images/mainLogo.png" alt="logo" class="h-12 w-12 object-contain">
+                    <h1 class="text-2xl font-bold gradient-text">جوهرة العطر</h1>
+                </div>
+                <!-- Navigation -->
+                <nav class="hidden md:flex space-x-8 space-x-reverse">
+                    <a href="#home" class="nav-link text-gray-700 hover:text-purple-600 font-medium">الرئيسية</a>
+                    <a href="#perfumes" class="nav-link text-gray-700 hover:text-purple-600 font-medium">العطور</a>
+                    <a href="#watches" class="nav-link text-gray-700 hover:text-purple-600 font-medium">الساعات</a>
+                    <a href="#jewelry" class="nav-link text-gray-700 hover:text-purple-600 font-medium">المجوهرات</a>
+                    <a href="#contact" class="nav-link text-gray-700 hover:text-purple-600 font-medium">اتصل بنا</a>
+                </nav>
+                
+                <!-- Cart & Menu -->
+                <div class="flex items-center space-x-4 space-x-reverse">
+                    <button class="relative">
+                        <i class="fas fa-shopping-cart text-2xl text-gray-700 hover:text-purple-600"></i>
+                        <span class="absolute -top-2 -right-2 bg-red-500 text-white rounded-full w-5 h-5 flex items-center justify-center text-xs">3</span>
+                    </button>
+                    <button id="mobile-menu-btn" class="md:hidden" aria-controls="mobile-menu" aria-expanded="false" aria-label="افتح القائمة">
+                        <i id="mobile-menu-icon" class="fas fa-bars text-2xl text-gray-700"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Menu (hidden on desktop) -->
+    <nav id="mobile-menu" class="mobile-menu menu-closed fixed top-16 inset-x-0 bg-white shadow-lg z-40 md:hidden" aria-hidden="true">
+        <div class="container mx-auto px-4 py-4">
+            <ul class="space-y-3 text-right">
+                <li><a href="#home" class="block px-3 py-2 nav-link text-gray-700 hover:text-purple-600">الرئيسية</a></li>
+                <li><a href="#perfumes" class="block px-3 py-2 nav-link text-gray-700 hover:text-purple-600">العطور</a></li>
+                <li><a href="#watches" class="block px-3 py-2 nav-link text-gray-700 hover:text-purple-600">الساعات</a></li>
+                <li><a href="#jewelry" class="block px-3 py-2 nav-link text-gray-700 hover:text-purple-600">المجوهرات</a></li>
+                <li><a href="#contact" class="block px-3 py-2 nav-link text-gray-700 hover:text-purple-600">اتصل بنا</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Slider Section (improved fade + high-res images) -->
+    <section id="home" class="relative overflow-hidden">
+        <div id="hero-slider" class="relative hero-slider h-96 md:h-[520px]">
+            <!-- Slides (stacked, fade between them) -->
+            <div class="slide active" data-index="0">
+                <img src="https://images.pexels.com/photos/1961795/pexels-photo-1961795.jpeg?auto=compress&cs=srgb&dpr=1&w=1920" alt="عطور فاخرة 1">
+                <div class="overlay flex items-center justify-center">
+                    <div class="text-center px-4">
+                        <h2 class="text-4xl md:text-5xl font-bold text-white mb-4">اكتشف عالم العطور الفاخرة</h2>
+                        <p class="text-lg text-gray-100 mb-6 max-w-2xl mx-auto">مجموعة مختارة من أفضل العطور والساعات والمجوهرات العالمية بأسعار لا تقاوم</p>
+                        <button class="btn-gradient text-white px-8 py-4 rounded-full text-lg font-semibold">
+                            <i class="fas fa-shopping-bag ml-2"></i>
+                            تسوق الآن
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide" data-index="1">
+                <img src="https://images.pexels.com/photos/1653085/pexels-photo-1653085.jpeg?auto=compress&cs=srgb&dpr=1&w=1920" alt="عطور فاخرة 2">
+                <div class="overlay flex items-center justify-center">
+                    <div class="text-center px-4">
+                        <h2 class="text-4xl md:text-5xl font-bold text-white mb-4">روائح لا تُنسى</h2>
+                        <p class="text-lg text-gray-100 mb-6 max-w-2xl mx-auto">اختر رائحتك المفضلة من تشكيلتنا المختارة بدقة.</p>
+                        <button class="btn-gradient text-white px-8 py-4 rounded-full text-lg font-semibold">تسوق الآن</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide" data-index="2">
+                <img src="https://images.pexels.com/photos/266621/pexels-photo-266621.jpeg?auto=compress&cs=srgb&dpr=1&w=1920" alt="عطور فاخرة 3">
+                <div class="overlay flex items-center justify-center">
+                    <div class="text-center px-4">
+                        <h2 class="text-4xl md:text-5xl font-bold text-white mb-4">هدايا فاخرة</h2>
+                        <p class="text-lg text-gray-100 mb-6 max-w-2xl mx-auto">مجموعات جاهزة تغلف الذوق والتميز.</p>
+                        <button class="btn-gradient text-white px-8 py-4 rounded-full text-lg font-semibold">تسوق الآن</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide" data-index="3">
+                <img src="https://images.pexels.com/photos/2113994/pexels-photo-2113994.jpeg?auto=compress&cs=srgb&dpr=1&w=1920" alt="ساعة فاخرة">
+                <div class="overlay flex items-center justify-center">
+                    <div class="text-center px-4">
+                        <h2 class="text-4xl md:text-5xl font-bold text-white mb-4">تشكيلة الساعات الفاخرة</h2>
+                        <p class="text-lg text-gray-100 mb-6 max-w-2xl mx-auto">ساعات أنيقة تناسب أسلوبك كلاسيكيًا وعصريًا.</p>
+                        <button class="btn-gradient text-white px-8 py-4 rounded-full text-lg font-semibold">تسوق الساعات</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dots -->
+            <div id="hero-dots" class="absolute left-1/2 transform -translate-x-1/2 bottom-6 flex space-x-3 z-30">
+                <button class="dot w-3 h-3 rounded-full bg-white bg-opacity-60" data-index="0" aria-label="slide 1"></button>
+                <button class="dot w-3 h-3 rounded-full bg-white bg-opacity-40" data-index="1" aria-label="slide 2"></button>
+                <button class="dot w-3 h-3 rounded-full bg-white bg-opacity-40" data-index="2" aria-label="slide 3"></button>
+                <button class="dot w-3 h-3 rounded-full bg-white bg-opacity-40" data-index="3" aria-label="slide 4"></button>
+            </div>
+        </div>
+    </section>
+
+   
+
+    <!-- Perfumes Section -->
+    <section id="perfumes" class="py-16 perfume-bg">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">عطور فاخرة</h2>
+                <p class="text-lg text-gray-600">اختر من مجموعتنا المميزة من العطور الفاخرة للرجال والسيدات</p>
+            </div>
+            
+            <!-- Men's Perfumes -->
+            <div class="mb-16">
+                <h3 class="text-3xl font-bold text-center mb-8 text-blue-800">عطور رجالية</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <div class="bg-white rounded-lg shadow-lg card-hover p-6">
+                        <div class="w-full h-64 rounded-lg mb-4 flex items-center justify-center overflow-hidden">
+                            <img src="https://images.pexels.com/photos/1961795/pexels-photo-1961795.jpeg" alt="عطر رجالي 1" class="w-full h-full object-cover product-image" loading="lazy">
+                        </div>
+                        <h4 class="text-xl font-bold mb-2">عطر كرييد أفينتوس</h4>
+                        <p class="text-gray-600 mb-4">عطر فاخر برائحة منعشة ومميزة</p>
+                        <div class="price-tag text-white px-3 py-2 rounded-full inline-block mb-4">
+                            <span class="text-lg font-bold">450 ريال</span>
+                        </div>
+                        <div class="flex space-x-2 space-x-reverse">
+                            <button class="flex-1 bg-gray-200 text-gray-800 py-2 px-4 rounded-lg hover:bg-gray-300">
+                                <i class="fas fa-cart-plus ml-1"></i>
+                                أضف للسلة
+                            </button>
+                            <button class="btn-gradient text-white px-6 py-2 rounded-lg">
+                                اشتري الآن
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-lg shadow-lg card-hover p-6">
+                        <div class="w-full h-64 rounded-lg mb-4 flex items-center justify-center overflow-hidden">
+                            <img src="https://images.pexels.com/photos/1653085/pexels-photo-1653085.jpeg" alt="عطر رجالي 2" class="w-full h-full object-cover product-image" loading="lazy">
+                        </div>
+                        <h4 class="text-xl font-bold mb-2">عطر توم فورد عود وود</h4>
+                        <p class="text-gray-600 mb-4">عطر شرقي بنفحات العود الأصيل</p>
+                        <div class="price-tag text-white px-3 py-2 rounded-full inline-block mb-4">
+                            <span class="text-lg font-bold">650 ريال</span>
+                        </div>
+                        <div class="flex space-x-2 space-x-reverse">
+                            <button class="flex-1 bg-gray-200 text-gray-800 py-2 px-4 rounded-lg hover:bg-gray-300">
+                                <i class="fas fa-cart-plus ml-1"></i>
+                                أضف للسلة
+                            </button>
+                            <button class="btn-gradient text-white px-6 py-2 rounded-lg">
+                                اشتري الآن
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-lg shadow-lg card-hover p-6">
+                        <div class="w-full h-64 rounded-lg mb-4 flex items-center justify-center overflow-hidden">
+                            <img src="https://images.pexels.com/photos/3059609/pexels-photo-3059609.jpeg" alt="عطر رجالي 3" class="w-full h-full object-cover product-image" loading="lazy">
+                        </div>
+                        <h4 class="text-xl font-bold mb-2">عطر شانيل بلو دي شانيل</h4>
+                        <p class="text-gray-600 mb-4">عطر أنيق برائحة منعشة وجذابة</p>
+                        <div class="price-tag text-white px-3 py-2 rounded-full inline-block mb-4">
+                            <span class="text-lg font-bold">380 ريال</span>
+                        </div>
+                        <div class="flex space-x-2 space-x-reverse">
+                            <button class="flex-1 bg-gray-200 text-gray-800 py-2 px-4 rounded-lg hover:bg-gray-300">
+                                <i class="fas fa-cart-plus ml-1"></i>
+                                أضف للسلة
+                            </button>
+                            <button class="btn-gradient text-white px-6 py-2 rounded-lg">
+                                اشتري الآن
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-lg shadow-lg card-hover p-6">
+                        <div class="w-full h-64 rounded-lg mb-4 flex items-center justify-center overflow-hidden">
+                            <img src="https://images.pexels.com/photos/264870/pexels-photo-264870.jpeg" alt="عطر رجالي 4" class="w-full h-full object-cover product-image" loading="lazy">
+                        </div>
+                        <h4 class ="text-xl font-bold mb-2">عطر ديور سوفاج</h4>
+                        <p class="text-gray-600 mb-4">عطر عصري بنفحات برية مميزة</p>
+                        <div class="price-tag text-white px-3 py-2 rounded-full inline-block mb-4">
+                            <span class="text-lg font-bold">420 ريال</span>
+                        </div>
+                        <div class="flex space-x-2 space-x-reverse">
+                            <button class="flex-1 bg-gray-200 text-gray-800 py-2 px-4 rounded-lg hover:bg-gray-300">
+                                <i class="fas fa-cart-plus ml-1"></i>
+                                أضف للسلة
+                            </button>
+                            <button class="btn-gradient text-white px-6 py-2 rounded-lg">
+                                اشتري الآن
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Women's Perfumes -->
+            <div>
+                <h3 class="text-3xl font-bold text-center mb-8 text-pink-800">عطور نسائية</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <div class="bg-white rounded-lg shadow-lg card-hover p-6">
+                        <div class="w-full h-64 rounded-lg mb-4 flex items-center justify-center overflow-hidden">
+                            <img src="https://images.pexels.com/photos/965992/pexels-photo-965992.jpeg" alt="عطر نسائي 1" class="w-full h-full object-cover product-image" loading="lazy">
+                        </div>
+                        <h4 class="text-xl font-bold mb-2">عطر شانيل نمبر 5</h4>
+                        <p class="text-gray-600 mb-4">العطر الأيقوني الأكثر شهرة في العالم</p>
+                        <div class="price-tag text-white px-3 py-2 rounded-full inline-block mb-4">
+                            <span class="text-lg font-bold">580 ريال</span>
+                        </div>
+                        <div class="flex space-x-2 space-x-reverse">
+                            <button class="flex-1 bg-gray-200 text-gray-800 py-2 px-4 rounded-lg hover:bg-gray-300">
+                                <i class="fas fa-cart-plus ml-1"></i>
+                                أضف للسلة
+                            </button>
+                            <button class="btn-gradient text-white px-6 py-2 rounded-lg">
+                                اشتري الآن
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-lg shadow-lg card-hover p-6">
+                        <div class="w-full h-64 rounded-lg mb-4 flex items-center justify-center overflow-hidden">
+                            <img src="https://images.pexels.com/photos/1830450/pexels-photo-1830450.jpeg" alt="عطر نسائي 2" class="w-full h-full object-cover product-image" loading="lazy">
+                        </div>
+                        <h4 class="text-xl font-bold mb-2">عطر لانكوم لا في إست بيل</h4>
+                        <p class="text-gray-600 mb-4">عطر رومانسي برائحة الورود الطبيعية</p>
+                        <div class="price-tag text-white px-3 py-2 rounded-full inline-block mb-4">
+                            <span class="text-lg font-bold">350 ريال</span>
+                        </div>
+                        <div class="flex space-x-2 space-x-reverse">
+                            <button class="flex-1 bg-gray-200 text-gray-800 py-2 px-4 rounded-lg hover:bg-gray-300">
+                                <i class="fas fa-cart-plus ml-1"></i>
+                                أضف للسلة
+                            </button>
+                            <button class="btn-gradient text-white px-6 py-2 rounded-lg">
+                                اشتري الآن
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-lg shadow-lg card-hover p-6">
+                        <div class="w-full h-64 rounded-lg mb-4 flex items-center justify-center overflow-hidden">
+                            <img src="https://images.pexels.com/photos/724635/pexels-photo-724635.jpeg" alt="عطر نسائي 3" class="w-full h-full object-cover product-image" loading="lazy">
+                        </div>
+                        <h4 class="text-xl font-bold mb-2">عطر ديور جادور</h4>
+                        <p class="text-gray-600 mb-4">عطر أنيق بنفحات الياسمين والورد</p>
+                        <div class="price-tag text-white px-3 py-2 rounded-full inline-block mb-4">
+                            <span class="text-lg font-bold">480 ريال</span>
+                        </div>
+                        <div class="flex space-x-2 space-x-reverse">
+                            <button class="flex-1 bg-gray-200 text-gray-800 py-2 px-4 rounded-lg hover:bg-gray-300">
+                                <i class="fas fa-cart-plus ml-1"></i>
+                                أضف للسلة
+                            </button>
+                            <button class="btn-gradient text-white px-6 py-2 rounded-lg">
+                                اشتري الآن
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-lg shadow-lg card-hover p-6">
+                        <div class="w-full h-64 rounded-lg mb-4 flex items-center justify-center overflow-hidden">
+                            <img src="https://images.pexels.com/photos/1666404/pexels-photo-1666404.jpeg" alt="عطر نسائي 4" class="w-full h-full object-cover product-image" loading="lazy">
+                        </div>
+                        <h4 class="text-xl font-bold mb-2">عطر يفس سان لوران بلاك أوبيوم</h4>
+                        <p class="text-gray-600 mb-4">عطر شرقي بنفحات القهوة والفانيليا</p>
+                        <div class="price-tag text-white px-3 py-2 rounded-full inline-block mb-4">
+                            <span class="text-lg font-bold">520 ريال</span>
+                        </div>
+                        <div class="flex space-x-2 space-x-reverse">
+                            <button class="flex-1 bg-gray-200 text-gray-800 py-2 px-4 rounded-lg hover:bg-gray-300">
+                                <i class="fas fa-cart-plus ml-1"></i>
+                                أضف للسلة
+                            </button>
+                            <button class="btn-gradient text-white px-6 py-2 rounded-lg">
+                                اشتري الآن
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Watches Section -->
+    <section id="watches" class="py-16 watch-bg">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">ساعات فاخرة</h2>
+                <p class="text-lg text-gray-600">مجموعة راقية من الساعات السويسرية والعالمية للرجال والسيدات</p>
+            </div>
+            
+            <!-- Men's Watches -->
+            <div class="mb-16">
+                <h3 class="text-3xl font-bold text-center mb-8 text-blue-800">ساعات رجالية</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <div class="bg-white rounded-lg shadow-lg card-hover p-6">
+                        <div class="w-full h-64 rounded-lg mb-4 flex items-center justify-center overflow-hidden">
+                            <img src="https://images.pexels.com/photos/1453008/pexels-photo-1453008.jpeg" alt="ساعة رولكس" class="w-full h-full object-cover product-image" loading="lazy">
+                        </div>
+                        <h4 class="text-xl font-bold mb-2">ساعة رولكس سبمارينر</h4>
+                        <p class="text-gray-600 mb-4">ساعة غوص فاخرة مقاومة للماء</p>
+                        <div class="price-tag text-white px-3 py-2 rounded-full inline-block mb-4">
+                            <span class="text-lg font-bold">45,000 ريال</span>
+                        </div>
+                        <div class="flex space-x-2 space-x-reverse">
+                            <button class="flex-1 bg-gray-200 text-gray-800 py-2 px-4 rounded-lg hover:bg-gray-300">
+                                <i class="fas fa-cart-plus ml-1"></i>
+                                أضف للسلة
+                            </button>
+                            <button class="btn-gradient text-white px-6 py-2 rounded-lg">
+                                اشتري الآن
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-lg shadow-lg card-hover p-6">
+                        <div class="w-full h-64 rounded-lg mb-4 flex items-center justify-center overflow-hidden">
+                            <img src="https://images.pexels.com/photos/125779/pexels-photo-125779.jpeg" alt="ساعة أوميغا" class="w-full h-full object-cover product-image" loading="lazy">
+                        </div>
+                        <h4 class="text-xl font-bold mb-2">ساعة أوميغا سبيدماستر</h4>
+                        <p class="text-gray-600 mb-4">ساعة الفضاء الأسطورية بتصميم كلاسيكي</p>
+                        <div class="price-tag text-white px-3 py-2 rounded-full inline-block mb-4">
+                            <span class="text-lg font-bold">18,500 ريال</span>
+                        </div>
+                        <div class="flex space-x-2 space-x-reverse">
+                            <button class="flex-1 bg-gray-200 text-gray-800 py-2 px-4 rounded-lg hover:bg-gray-300">
+                                <i class="fas fa-cart-plus ml-1"></i>
+                                أضف للسلة
+                            </button>
+                            <button class="btn-gradient text-white px-6 py-2 rounded-lg">
+                                اشتري الآن
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-lg shadow-lg card-hover p-6">
+                        <div class="w-full h-64 rounded-lg mb-4 flex items-center justify-center overflow-hidden">
+                            <img src="https://images.pexels.com/photos/2113994/pexels-photo-2113994.jpeg" alt="ساعة تاج هوير" class="w-full h-full object-cover product-image" loading="lazy">
+                        </div>
+                        <h4 class="text-xl font-bold mb-2">ساعة تاغ هوير كاريرا</h4>
+                        <p class="text-gray-600 mb-4">ساعة رياضية بتصميم عصري وأنيق</p>
+                        <div class="price-tag text-white px-3 py-2 rounded-full inline-block mb-4">
+                            <span class="text-lg font-bold">12,800 ريال</span>
+                        </div>
+                        <div class="flex space-x-2 space-x-reverse">
+                            <button class="flex-1 bg-gray-200 text-gray-800 py-2 px-4 rounded-lg hover:bg-gray-300">
+                                <i class="fas fa-cart-plus ml-1"></i>
+                                أضف للسلة
+                            </button>
+                            <button class="btn-gradient text-white px-6 py-2 rounded-lg">
+                                اشتري الآن
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-lg shadow-lg card-hover p-6">
+                        <div class="w-full h-64 rounded-lg mb-4 flex items-center justify-center overflow-hidden">
+                            <img src="https://images.pexels.com/photos/277390/pexels-photo-277390.jpeg" alt="ساعة بريتلينغ" class="w-full h-full object-cover product-image" loading="lazy">
+                        </div>
+                        <h4 class="text-xl font-bold mb-2">ساعة بريتلينغ نافيتايمر</h4>
+                        <p class="text-gray-600 mb-4">ساعة طيران بمقياس انزلاق دائري</p>
+                        <div class="price-tag text-white px-3 py-2 rounded-full inline-block mb-4">
+                            <span class="text-lg font-bold">22,300 ريال</span>
+                        </div>
+                        <div class="flex space-x-2 space-x-reverse">
+                            <button class="flex-1 bg-gray-200 text-gray-800 py-2 px-4 rounded-lg hover:bg-gray-300">
+                                <i class="fas fa-cart-plus ml-1"></i>
+                                أضف للسلة
+                            </button>
+                            <button class="btn-gradient text-white px-6 py-2 rounded-lg">
+                                اشتري الآن
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Women's Watches -->
+            <div>
+                <h3 class="text-3xl font-bold text-center mb-8 text-pink-800">ساعات نسائية</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <div class="bg-white rounded-lg shadow-lg card-hover p-6">
+                        <div class="w-full h-64 rounded-lg mb-4 flex items-center justify-center overflow-hidden">
+                            <img src="https://images.pexels.com/photos/1374128/pexels-photo-1374128.jpeg" alt="ساعة كارتيه بالون بلو" class="w-full h-full object-cover product-image" loading="lazy">
+                        </div>
+                        <h4 class="text-xl font-bold mb-2">ساعة كارتيه بالون بلو</h4>
+                        <p class="text-gray-600 mb-4">ساعة أنيقة بتاج ياقوت أزرق</p>
+                        <div class="price-tag text-white px-3 py-2 rounded-full inline-block mb-4">
+                            <span class="text-lg font-bold">28,500 ريال</span>
+                        </div>
+                        <div class="flex space-x-2 space-x-reverse">
+                            <button class="flex-1 bg-gray-200 text-gray-800 py-2 px-4 rounded-lg hover:bg-gray-300">
+                                <i class="fas fa-cart-plus ml-1"></i>
+                                أضف للسلة
+                            </button>
+                            <button class="btn-gradient text-white px-6 py-2 rounded-lg">
+                                اشتري الآن
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-lg shadow-lg card-hover p-6">
+                        <div class="w-full h-64 rounded-lg mb-4 flex items-center justify-center overflow-hidden">
+                            <img src="https://images.pexels.com/photos/1162519/pexels-photo-1162519.jpeg" alt="ساعة شانيل J12" class="w-full h-full object-cover product-image" loading="lazy">
+                        </div>
+                        <h4 class="text-xl font-bold mb-2">ساعة شانيل J12</h4>
+                        <p class="text-gray-600 mb-4">ساعة سيراميك بيضاء بتصميم عصري</p>
+                        <div class="price-tag text-white px-3 py-2 rounded-full inline-block mb-4">
+                            <span class="text-lg font-bold">19,800 ريال</span>
+                        </div>
+                        <div class="flex space-x-2 space-x-reverse">
+                            <button class="flex-1 bg-gray-200 text-gray-800 py-2 px-4 rounded-lg hover:bg-gray-300">
+                                <i class="fas fa-cart-plus ml-1"></i>
+                                أضف للسلة
+                            </button>
+                            <button class="btn-gradient text-white px-6 py-2 rounded-lg">
+                                اشتري الآن
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-lg shadow-lg card-hover p-6">
+                            <div class="w-full h-64 rounded-lg mb-4 flex items-center justify-center overflow-hidden">
+                                <img src="https://images.pexels.com/photos/1453008/pexels-photo-1453008.jpeg" alt="ساعة تيفاني" class="w-full h-full object-cover product-image">
+                            </div>
+                        <h4 class="text-xl font-bold mb-2">ساعة تيفاني أطلس</h4>
+                        <p class="text-gray-600 mb-4">ساعة بتصميم أيقوني من تيفاني</p>
+                        <div class="price-tag text-white px-3 py-2 rounded-full inline-block mb-4">
+                            <span class="text-lg font-bold">15,200 ريال</span>
+                        </div>
+                        <div class="flex space-x-2 space-x-reverse">
+                            <button class="flex-1 bg-gray-200 text-gray-800 py-2 px-4 rounded-lg hover:bg-gray-300">
+                                <i class="fas fa-cart-plus ml-1"></i>
+                                أضف للسلة
+                            </button>
+                            <button class="btn-gradient text-white px-6 py-2 rounded-lg">
+                                اشتري الآن
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-lg shadow-lg card-hover p-6">
+                        <div class="w-full h-64 rounded-lg mb-4 flex items-center justify-center overflow-hidden">
+                            <img src="https://images.pexels.com/photos/125779/pexels-photo-125779.jpeg" alt="ساعة لونجين" class="w-full h-full object-cover product-image">
+                        </div>
+                        <h4 class="text-xl font-bold mb-2">ساعة لونجين دولس فيتا</h4>
+                        <p class="text-gray-600 mb-4">ساعة مستطيلة بتصميم كلاسيكي أنيق</p>
+                        <div class="price-tag text-white px-3 py-2 rounded-full inline-block mb-4">
+                            <span class="text-lg font-bold">8,500 ريال</span>
+                        </div>
+                        <div class="flex space-x-2 space-x-reverse">
+                            <button class="flex-1 bg-gray-200 text-gray-800 py-2 px-4 rounded-lg hover:bg-gray-300">
+                                <i class="fas fa-cart-plus ml-1"></i>
+                                أضف للسلة
+                            </button>
+                            <button class="btn-gradient text-white px-6 py-2 rounded-lg">
+                                اشتري الآن
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Jewelry Section -->
+    <section id="jewelry" class="py-16 jewelry-bg">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">مجوهرات فاخرة</h2>
+                <p class="text-lg text-gray-600">قطع مجوهرات راقية بأحجار كريمة أصلية وتصاميم عصرية</p>
+            </div>
+            
+            <!-- Men's Jewelry -->
+            <div class="mb-16">
+                <h3 class="text-3xl font-bold text-center mb-8 text-blue-800">مجوهرات رجالية</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <div class="bg-white rounded-lg shadow-lg card-hover p-6">
+                        <div class="w-full h-64 rounded-lg mb-4 flex items-center justify-center overflow-hidden">
+                            <img src="https://images.pexels.com/photos/998521/pexels-photo-998521.jpeg" alt="خاتم ذهب" class="w-full h-full object-cover product-image" loading="lazy">
+                        </div>
+                        <h4 class="text-xl font-bold mb-2">خاتم ذهب عيار 18</h4>
+                        <p class="text-gray-600 mb-4">خاتم رجالي من الذهب الأصفر الخالص</p>
+                        <div class="price-tag text-white px-3 py-2 rounded-full inline-block mb-4">
+                            <span class="text-lg font-bold">2,800 ريال</span>
+                        </div>
+                        <div class="flex space-x-2 space-x-reverse">
+                            <button class="flex-1 bg-gray-200 text-gray-800 py-2 px-4 rounded-lg hover:bg-gray-300">
+                                <i class="fas fa-cart-plus ml-1"></i>
+                                أضف للسلة
+                            </button>
+                            <button class="btn-gradient text-white px-6 py-2 rounded-lg">
+                                اشتري الآن
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-lg shadow-lg card-hover p-6">
+                        <div class="w-full h-64 rounded-lg mb-4 flex items-center justify-center overflow-hidden">
+                            <img src="https://images.pexels.com/photos/691046/pexels-photo-691046.jpeg" alt="سلسلة فضة" class="w-full h-full object-cover product-image" loading="lazy">
+                        </div>
+                        <h4 class="text-xl font-bold mb-2">سلسلة فضة إيطالية</h4>
+                        <p class="text-gray-600 mb-4">سلسلة رجالية من الفضة الإيطالية الخالصة</p>
+                        <div class="price-tag text-white px-3 py-2 rounded-full inline-block mb-4">
+                            <span class="text-lg font-bold">950 ريال</span>
+                        </div>
+                        <div class="flex space-x-2 space-x-reverse">
+                            <button class="flex-1 bg-gray-200 text-gray-800 py-2 px-4 rounded-lg hover:bg-gray-300">
+                                <i class="fas fa-cart-plus ml-1"></i>
+                                أضف للسلة
+                            </button>
+                            <button class="btn-gradient text-white px-6 py-2 rounded-lg">
+                                اشتري الآن
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-lg shadow-lg card-hover p-6">
+                        <div class="w-full h-64 rounded-lg mb-4 flex items-center justify-center overflow-hidden">
+                            <img src="https://images.pexels.com/photos/248077/pexels-photo-248077.jpeg" alt="كبك الياقوت" class="w-full h-full object-cover product-image" loading="lazy">
+                        </div>
+                        <h4 class="text-xl font-bold mb-2">كبك الياقوت الأزرق</h4>
+                        <p class="text-gray-600 mb-4">أزرار أكمام بحجر الياقوت الأزرق الطبيعي</p>
+                        <div class="price-tag text-white px-3 py-2 rounded-full inline-block mb-4">
+                            <span class="text-lg font-bold">1,650 ريال</span>
+                        </div>
+                        <div class="flex space-x-2 space-x-reverse">
+                            <button class="flex-1 bg-gray-200 text-gray-800 py-2 px-4 rounded-lg hover:bg-gray-300">
+                                <i class="fas fa-cart-plus ml-1"></i>
+                                أضف للسلة
+                            </button>
+                            <button class="btn-gradient text-white px-6 py-2 rounded-lg">
+                                اشتري الآن
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-lg shadow-lg card-hover p-6">
+                        <div class="w-full h-64 rounded-lg mb-4 flex items-center justify-center overflow-hidden">
+                            <img src="https://images.pexels.com/photos/2735970/pexels-photo-2735970.jpeg" alt="خاتم عقيق" class="w-full h-full object-cover product-image" loading="lazy">
+                        </div>
+                        <h4 class="text-xl font-bold mb-2">خاتم العقيق الأسود</h4>
+                        <p class="text-gray-600 mb-4">خاتم رجالي بحجر العقيق الأسود الطبيعي</p>
+                        <div class="price-tag text-white px-3 py-2 rounded-full inline-block mb-4">
+                            <span class="text-lg font-bold">1,200 ريال</span>
+                        </div>
+                        <div class="flex space-x-2 space-x-reverse">
+                            <button class="flex-1 bg-gray-200 text-gray-800 py-2 px-4 rounded-lg hover:bg-gray-300">
+                                <i class="fas fa-cart-plus ml-1"></i>
+                                أضف للسلة
+                            </button>
+                            <button class="btn-gradient text-white px-6 py-2 rounded-lg">
+                                اشتري الآن
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Women's Jewelry -->
+            <div>
+                <h3 class="text-3xl font-bold text-center mb-8 text-pink-800">مجوهرات نسائية</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <div class="bg-white rounded-lg shadow-lg card-hover p-6">
+                        <div class="w-full h-64 rounded-lg mb-4 flex items-center justify-center overflow-hidden">
+                            <img src="https://images.pexels.com/photos/691046/pexels-photo-691046.jpeg" alt="عقد الماس" class="w-full h-full object-cover product-image" loading="lazy">
+                        </div>
+                        <h4 class="text-xl font-bold mb-2">عقد الماس طبيعي</h4>
+                        <p class="text-gray-600 mb-4">عقد أنيق من الماس الطبيعي بتصميم كلاسيكي</p>
+                        <div class="price-tag text-white px-3 py-2 rounded-full inline-block mb-4">
+                            <span class="text-lg font-bold">15,500 ريال</span>
+                        </div>
+                        <div class="flex space-x-2 space-x-reverse">
+                            <button class="flex-1 bg-gray-200 text-gray-800 py-2 px-4 rounded-lg hover:bg-gray-300">
+                                <i class="fas fa-cart-plus ml-1"></i>
+                                أضف للسلة
+                            </button>
+                            <button class="btn-gradient text-white px-6 py-2 rounded-lg">
+                                اشتري الآن
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-lg shadow-lg card-hover p-6">
+                        <div class="w-full h-64 rounded-lg mb-4 flex items-center justify-center overflow-hidden">
+                            <img src="https://images.pexels.com/photos/1395306/pexels-photo-1395306.jpeg" alt="خاتم زمرد" class="w-full h-full object-cover product-image" loading="lazy">
+                        </div>
+                        <h4 class="text-xl font-bold mb-2">خاتم الزمرد الكولومبي</h4>
+                        <p class="text-gray-600 mb-4">خاتم بحجر الزمرد الكولومبي الأصلي</p>
+                        <div class="price-tag text-white px-3 py-2 rounded-full inline-block mb-4">
+                            <span class="text-lg font-bold">8,200 ريال</span>
+                        </div>
+                        <div class="flex space-x-2 space-x-reverse">
+                            <button class="flex-1 bg-gray-200 text-gray-800 py-2 px-4 rounded-lg hover:bg-gray-300">
+                                <i class="fas fa-cart-plus ml-1"></i>
+                                أضف للسلة
+                            </button>
+                            <button class="btn-gradient text-white px-6 py-2 rounded-lg">
+                                اشتري الآن
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-lg shadow-lg card-hover p-6">
+                        <div class="w-full h-64 rounded-lg mb-4 flex items-center justify-center overflow-hidden">
+                            <img src="https://images.pexels.com/photos/1721937/pexels-photo-1721937.jpeg" alt="أقراط ياقوت" class="w-full h-full object-cover product-image" loading="lazy">
+                        </div>
+                        <h4 class="text-xl font-bold mb-2">أقراط الياقوت الأحمر</h4>
+                        <p class="text-gray-600 mb-4">أقراط بأحجار الياقوت الأحمر البورمي</p>
+                        <div class="price-tag text-white px-3 py-2 rounded-full inline-block mb-4">
+                            <span class="text-lg font-bold">12,800 ريال</span>
+                        </div>
+                        <div class="flex space-x-2 space-x-reverse">
+                            <button class="flex-1 bg-gray-200 text-gray-800 py-2 px-4 rounded-lg hover:bg-gray-300">
+                                <i class="fas fa-cart-plus ml-1"></i>
+                                أضف للسلة
+                            </button>
+                            <button class="btn-gradient text-white px-6 py-2 rounded-lg">
+                                اشتري الآن
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-lg shadow-lg card-hover p-6">
+                        <div class="w-full h-64 rounded-lg mb-4 flex items-center justify-center overflow-hidden">
+                            <img src="https://images.pexels.com/photos/266621/pexels-photo-266621.jpeg" alt="تاج الجمشت" class="w-full h-full object-cover product-image" loading="lazy">
+                        </div>
+                        <h4 class="text-xl font-bold mb-2">تاج الجمشت الملكي</h4>
+                        <p class="text-gray-600 mb-4">قطعة ملكية بأحجار الجمشت الأرجوانية</p>
+                        <div class="price-tag text-white px-3 py-2 rounded-full inline-block mb-4">
+                            <span class="text-lg font-bold">25,000 ريال</span>
+                        </div>
+                        <div class="flex space-x-2 space-x-reverse">
+                            <button class="flex-1 bg-gray-200 text-gray-800 py-2 px-4 rounded-lg hover:bg-gray-300">
+                                <i class="fas fa-cart-plus ml-1"></i>
+                                أضف للسلة
+                            </button>
+                            <button class="btn-gradient text-white px-6 py-2 rounded-lg">
+                                اشتري الآن
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gift Sets Section -->
+    <section id="gift-sets" class="py-16 bg-gray-100">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-8">
+                <h2 class="text-3xl font-bold">مجموعات هدايا فاخرة</h2>
+                <p class="text-gray-600 mt-2">مجموعة مختارة بعناية من العلب والهدايا الجذابة، جاهزة كهدية مثالية لكل مناسبة.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-white rounded-lg shadow-lg card-hover p-6 text-center">
+                    <div class="w-full h-44 rounded-lg mb-4 overflow-hidden flex items-center justify-center">
+                        <img src="https://images.pexels.com/photos/842876/pexels-photo-842876.jpeg" alt="علبة هدية كلاسيكية" class="w-full h-full object-cover" loading="lazy">
+                    </div>
+                    <h4 class="text-xl font-bold mb-2">علبة كلاسيكية</h4>
+                    <p class="text-gray-600 mb-4">تصميم أنيق يتناسب مع العطور والمجوهرات الصغيرة.</p>
+                    <button class="btn-gradient text-white px-6 py-2 rounded-lg">شاهد المجموعة</button>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-lg card-hover p-6 text-center">
+                    <div class="w-full h-44 rounded-lg mb-4 overflow-hidden flex items-center justify-center">
+                        <img src="https://images.pexels.com/photos/1303081/pexels-photo-1303081.jpeg" alt="مجموعات هدايا ملونة" class="w-full h-full object-cover" loading="lazy">
+                    </div>
+                    <h4 class="text-xl font-bold mb-2">مجموعات ملونة</h4>
+                    <p class="text-gray-600 mb-4">ألوان مبهجة وتغليف فاخر لعيد ميلاد أو هدايا خاصة.</p>
+                    <button class="btn-gradient text-white px-6 py-2 rounded-lg">شاهد المجموعة</button>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-lg card-hover p-6 text-center">
+                    <div class="w-full h-44 rounded-lg mb-4 overflow-hidden flex items-center justify-center">
+                        <img src="https://images.pexels.com/photos/4041318/pexels-photo-4041318.jpeg" alt="علبة ورد وهدية" class="w-full h-full object-cover" loading="lazy">
+                    </div>
+                    <h4 class="text-xl font-bold mb-2">لمسة رومانسية</h4>
+                    <p class="text-gray-600 mb-4">مناسبة للهدايا الرومانسية مع ورود وتفاصيل ناعمة.</p>
+                    <button class="btn-gradient text-white px-6 py-2 rounded-lg">شاهد المجموعة</button>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-lg card-hover p-6 text-center">
+                    <div class="w-full h-44 rounded-lg mb-4 overflow-hidden flex items-center justify-center">
+                        <img src="https://images.pexels.com/photos/264985/pexels-photo-264985.jpeg" alt="مجموعات فاخرة" class="w-full h-full object-cover" loading="lazy">
+                    </div>
+                    <h4 class="text-xl font-bold mb-2">مجموعات فاخرة</h4>
+                    <p class="text-gray-600 mb-4">تجميعات أنيقة للعطور والساعات بتغليف مميز.</p>
+                    <button class="btn-gradient text-white px-6 py-2 rounded-lg">شاهد المجموعة</button>
+                </div>
+            </div>
+        </div>
+    </section>
+ <!-- Features Section -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-shipping-fast text-purple-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">شحن مجاني</h3>
+                    <p class="text-gray-600">شحن مجاني لجميع الطلبات فوق 500 ريال</p>
+                </div>
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-award text-purple-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">جودة مضمونة</h3>
+                    <p class="text-gray-600">منتجات أصلية 100% مع ضمان الجودة</p>
+                </div>
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-headset text-purple-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">دعم 24/7</h3>
+                    <p class="text-gray-600">خدمة عملاء متميزة على مدار الساعة</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="py-16 bg-gray-900 text-white">
+        <div class="container mx-auto px-4 text-center">
+            <div class="max-w-2xl mx-auto">
+                <h2 class="text-3xl font-bold mb-4">اشترك في نشرتنا الإخبارية</h2>
+                <p class="text-lg mb-8">احصل على أحدث العروض والمنتجات الجديدة قبل الجميع</p>
+                <div class="flex flex-col md:flex-row gap-4 max-w-lg mx-auto">
+                    <input type="email" placeholder="أدخل بريدك الإلكتروني" class="flex-1 px-4 py-3 rounded-lg text-gray-900">
+                    <button class="btn-gradient text-white px-8 py-3 rounded-lg font-semibold">
+                        اشترك الآن
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact" class="bg-gray-800 text-white py-16">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <!-- Company Info -->
+                <div>
+                        <div class="flex items-center space-x-2 space-x-reverse mb-4">
+                        <img src="https://images.pexels.com/photos/17845/pexels-photo.jpg" alt="logo" class="h-8 w-8 object-contain">
+                        <h3 class="text-xl font-bold">جوهرة العطر</h3>
+                    </div>
+                    <p class="mb-4">وجهتك الأولى للعطور والساعات والمجوهرات الفاخرة بأفضل الأسعار وأعلى جودة</p>
+                    <div class="flex space-x-4 space-x-reverse">
+                        <i class="fab fa-facebook text-2xl hover:text-blue-500 cursor-pointer"></i>
+                        <i class="fab fa-twitter text-2xl hover:text-blue-400 cursor-pointer"></i>
+                        <i class="fab fa-instagram text-2xl hover:text-pink-500 cursor-pointer"></i>
+                        <i class="fab fa-whatsapp text-2xl hover:text-green-500 cursor-pointer"></i>
+                    </div>
+                </div>
+                
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">روابط سريعة</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#perfumes" class="hover:text-purple-400">العطور</a></li>
+                        <li><a href="#watches" class="hover:text-purple-400">الساعات</a></li>
+                        <li><a href="#jewelry" class="hover:text-purple-400">المجوهرات</a></li>
+                        <li><a href="#" class="hover:text-purple-400">العروض الخاصة</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Customer Service -->
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">خدمة العملاء</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="hover:text-purple-400">اتصل بنا</a></li>
+                        <li><a href="#" class="hover:text-purple-400">الأسئلة الشائعة</a></li>
+                        <li><a href="#" class="hover:text-purple-400">سياسة الإرجاع</a></li>
+                        <li><a href="#" class="hover:text-purple-400">الشحن والتوصيل</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Contact Info -->
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">معلومات التواصل</h4>
+                    <div class="space-y-3">
+                        <div class="flex items-center space-x-3 space-x-reverse">
+                            <i class="fas fa-map-marker-alt text-purple-400"></i>
+                            <span>الرياض، المملكة العربية السعودية</span>
+                        </div>
+                        <div class="flex items-center space-x-3 space-x-reverse">
+                            <i class="fas fa-phone text-purple-400"></i>
+                            <span>+966 11 123 4567</span>
+                        </div>
+                        <div class="flex items-center space-x-3 space-x-reverse">
+                            <i class="fas fa-envelope text-purple-400"></i>
+                            <span>info@perfumestore.sa</span>
+                        </div>
+                        <div class="flex items-center space-x-3 space-x-reverse">
+                            <i class="fas fa-clock text-purple-400"></i>
+                            <span>السبت - الخميس: 9:00 - 22:00</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-12 pt-8 text-center">
+                <p>&copy; 2024 جوهرة العطر. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <button id="scrollTop" class="fixed bottom-8 right-8 bg-purple-600 text-white p-3 rounded-full shadow-lg hover:bg-purple-700 transition-all duration-300 opacity-0 invisible">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script src="./script.js"></script>
+</body>
+</html>
